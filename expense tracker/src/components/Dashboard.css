@@ -1,0 +1,160 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.dashboard-card {
+  position: relative;
+  background: var(--bg-glass);
+  backdrop-filter: blur(8px);
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.dashboard-card:hover .card-glow {
+  opacity: 0.15;
+}
+
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card-content {
+  position: relative;
+  padding: 28px;
+  z-index: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.card-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover .card-icon-wrapper {
+  transform: scale(1.05);
+}
+
+.card-icon {
+  font-size: 28px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.card-description {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card-amount {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 20px 0;
+  letter-spacing: -1px;
+}
+
+/* Balance Details Section */
+.balance-details {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.balance-formula {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-family: monospace;
+}
+
+.balance-status {
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.balance-status.positive {
+  background: #43e97b20;
+  color: #43e97b;
+}
+
+.balance-status.negative {
+  background: #ff6b6b20;
+  color: #ff6b6b;
+}
+
+.balance-status.neutral {
+  background: #fbc2eb20;
+  color: #fbc2eb;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .card-amount {
+    font-size: 36px;
+  }
+  
+  .card-content {
+    padding: 24px;
+  }
+}
